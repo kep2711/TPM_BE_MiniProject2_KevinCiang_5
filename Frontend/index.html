@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,41 +7,65 @@
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-
   <header class="header">
     <h1>Cafevin</h1>
     <p>Find your favorite coffee and desserts.</p>
   </header>
 
   <main class="container">
+    <p id="status-message" role="status"></p>
+
+    <section class="panel">
+      <h2>Kelola Kategori</h2>
+      <ul id="category-list" class="category-list"></ul>
+      <form id="category-form" class="inline-form">
+        <input id="c-name" placeholder="Nama kategori baru" required>
+        <input id="c-desc" placeholder="Deskripsi (opsional)">
+        <button type="submit" class="btn btn-primary">Tambah Kategori</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <form id="menu-form" class="menu-form">
+        <h2 id="form-title">Tambah Menu</h2>
+        <input id="f-name" placeholder="Nama menu" required>
+        <input id="f-price" type="number" min="0" step="1" placeholder="Harga (Rp)" required>
+        <select id="f-category" required><option value="">Pilih kategori</option></select>
+        <input id="f-image" placeholder="URL gambar (opsional)">
+        <input id="f-desc" placeholder="Deskripsi (opsional)">
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="button" id="f-cancel" class="btn btn-light" hidden>Batal</button>
+        </div>
+      </form>
+    </section>
 
     <section class="menu-section">
       <div class="section-heading">
         <h2>Our Menu</h2>
         <p>Discover something delicious today.</p>
       </div>
+
       <div class="search-container">
-        <input
-          type="search"
-          id="search-input"
-          placeholder="Search menu..."
-          autocomplete="off"
-        >
-      </div>
-      <div class="menu-heading">
-        <p id="status-message"></p>
+        <input type="search" id="search-input" placeholder="Search menu..." autocomplete="off">
+        <select id="filter-category"><option value="">Semua kategori</option></select>
+        <select id="sort-select">
+          <option value="name:asc">Nama A-Z</option>
+          <option value="name:desc">Nama Z-A</option>
+          <option value="price:asc">Harga termurah</option>
+          <option value="price:desc">Harga termahal</option>
+          <option value="createdAt:desc">Terbaru</option>
+        </select>
       </div>
 
-      <div id="menu-list" class="menu-list">
-
-      </div>
+      <div id="menu-list" class="menu-list"></div>
+      <div id="pagination" class="pagination"></div>
     </section>
-
   </main>
+
   <footer>
     <p>&copy; 2026 Cafevin. All rights reserved.</p>
   </footer>
   <script type="module" src="app.js"></script>
-
 </body>
 </html>

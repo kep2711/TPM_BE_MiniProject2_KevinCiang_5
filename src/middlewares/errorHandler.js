@@ -29,7 +29,10 @@ const errorHandler = (err, req, res, next) => {
     message = "Format JSON tidak valid";
   }
 
-  if (status >= 500) console.error(err);
+  if (status >= 500) {
+    console.error(err);
+    message = "Terjadi kesalahan pada server";
+  }
 
   res.status(status).json({
     success: false,
